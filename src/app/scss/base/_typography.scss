@@ -45,6 +45,40 @@ body {
   &--light .section-title__icon img {
     filter: none;
   }
+
+  &__toggle {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    justify-content: center;
+    margin-left: auto;
+    padding: 0.25rem 0.4rem;
+  }
+
+  &__toggle:focus-visible {
+    border-radius: 0.2rem;
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  &__toggle-icon {
+    display: inline-block;
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: transform 160ms ease;
+  }
+
+  &__toggle.is-rotated &__toggle-icon {
+    transform: rotate(-90deg);
+  }
+}
+
+.section-content.is-hidden {
+  display: none;
 }
 
 a {
