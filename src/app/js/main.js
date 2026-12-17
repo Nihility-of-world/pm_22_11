@@ -1,11 +1,3 @@
-const skills = [
-  { name: 'Adobe Photoshop', level: 82 },
-  { name: 'Adobe Illustrator', level: 76 },
-  { name: 'Microsoft Word', level: 72 },
-  { name: 'Microsoft Powerpoint', level: 84 },
-  { name: 'HTML-5/CSS-3', level: 68 }
-];
-
 function setPersonName(name) {
   const personName = document.getElementById('personName');
 
@@ -41,6 +33,48 @@ function setSkillsList(skills) {
 
     skillsList.replaceChildren(...skillItems);
   }
+}
+
+function validateResumeData(data) {
+  if (
+    !data ||
+    !data.personal ||
+    typeof data.personal.firstName !== 'string' ||
+    typeof data.personal.lastName !== 'string' ||
+    !Array.isArray(data.skills) ||
+    data.skills.some(({ name, level }) =>
+      typeof name !== 'string' ||
+      typeof level !== 'number' ||
+      level < 0 ||
+      level > 100
+    )
+  ) {
+    throw new Error('Invalid resume data format.');
+  }
+}
+
+async function loadResumeData() {
+  const response = await fetch('data.json');
+
+  if (!response.ok) {
+    throw new Error(`Failed to load data.json: ${response.status}`);
+  }
+
+  const data = await response.json();
+  validateResumeData(data);
+  setPersonName(`${data.personal.firstName} ${data.personal.lastName}`);
+  setSkillsList(data.skills);
+}
+
+function showDataError(error) {
+  const errorMessage = document.getElementById('data-error');
+
+  if (errorMessage) {
+    errorMessage.textContent = 'Не вдалося завантажити дані резюме.';
+    errorMessage.hidden = false;
+  }
+
+  console.error('Failed to load resume data:', error);
 }
 
 function toggleSection() {
@@ -85,9 +119,8 @@ function printResume() {
 }
   
 document.addEventListener('DOMContentLoaded', () => {
-  setPersonName('Noel Taylor');
   setYear();
-  setSkillsList(skills);
   toggleSection();
   printResume();
+  loadResumeData().catch(showDataError);
 });

@@ -1,0 +1,13 @@
+{
+  "personal": {
+    "firstName": "Noel",
+    "lastName": "Taylor"
+  },
+  "skills": [
+    { "name": "Adobe Photoshop", "level": 82 },
+    { "name": "Adobe Illustrator", "level": 76 },
+    { "name": "Microsoft Word", "level": 72 },
+    { "name": "Microsoft Powerpoint", "level": 84 },
+    { "name": "HTML-5/CSS-3", "level": 68 }
+  ]
+}

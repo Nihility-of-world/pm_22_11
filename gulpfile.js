@@ -45,6 +45,12 @@ function jsTask() {
     .pipe(browserSync.stream());
 }
 
+function dataTask() {
+  return src('src/app/data.json', { allowEmpty: true })
+    .pipe(dest('dist'))
+    .pipe(browserSync.stream());
+}
+
 async function imagesTask() {
   const imageminPlugin = (await import('gulp-imagemin')).default;
   return src('src/app/imgs/**/*', { encoding: false })
@@ -68,6 +74,7 @@ function watchTask() {
   watch('src/app/**/*.html', htmlTask);
   watch('src/app/scss/**/*.scss', scssTask);
   watch('src/app/js/**/*.js', jsTask);
+  watch('src/app/data.json', dataTask);
   watch('src/app/imgs/**/*', imagesTask);
 }
 
@@ -76,9 +83,10 @@ exports.scss = scssTask;
 exports.bootstrapCss = bootstrapCssTask;
 exports.bootstrapJs = bootstrapJsTask;
 exports.js = jsTask;
+exports.data = dataTask;
 exports.images = imagesTask;
 
 exports.default = series(
-  parallel(htmlTask, scssTask, bootstrapCssTask, bootstrapJsTask, jsTask, imagesTask),
+  parallel(htmlTask, scssTask, bootstrapCssTask, bootstrapJsTask, jsTask, dataTask, imagesTask),
   parallel(serverTask, watchTask)
 );
